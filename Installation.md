@@ -1,13 +1,15 @@
 # Installation
 ## Prerequisites
-- [[Node|https://nodejs.org/en/]] (I have version 14.11.0, but the LTS version 14.17.0 should probably work as well)
+- [[Node|https://nodejs.org/en/]], For the latest version of the bot v16.9.0+ of Node is required, but I have confirmed the latest LTS version (18.5.0) also works.
 
 ## Registering the bot for Discord
 Go to [[Discord developer dashboard|https://discord.com/developers/applications]], login with your discord account, and create a new application
 
 Most of the basic info you fill in there will only show up in the portal for your own administration, and doesn't really have to do with the working of the bot itself.
 After you've done that you can go to the Bot tab on the left and click 'Add Bot'. You can give it a name and a picture, which is how it will show up in Discord itself.
-More importantly under the name on the Bot tab, you'll find the token, you'll want to copy that.
+More importantly under the name on the Bot tab, you'll find the token, copy that and save it somewhere where you can refer to it later.
+
+**NOTE:** on this page you also need to enable Message Content Intent, underneath the Privileged Gateway Intents header. If this is not enabled the bot will not be able to function!
 
 ## Setting up the project
 If you haven't downloaded the code from github yet, do so now.
@@ -17,7 +19,8 @@ Put the following into that file:
 `{ "token": "[YOUR TOKEN HERE]" }`
 
 Replace the [YOUR TOKEN HERE] with the token you copied from the discord developer dashboard and save the file.
-Note: do not remove the "" around the token!
+
+**Note:** do not remove the "" around the token!
 
 ## Adding the bot to your Discord server
 Go back to the [[Discord developer dashboard|https://discord.com/developers/applications]], go to the application you made, and click on the OAuth2 tab on the left.
@@ -27,9 +30,10 @@ if you go to that url, you'll get redirected to a discord screen where you can i
 ## Building and running the bot
 Go to the root of your project in a commandline (same level where the 'bot.ts' file resides).
 Run the command 'npm i' to install the dependencies for the project.
-Then run the command 'npm run build' to compile the typescript (.ts) files to javascript (.js) files, which can be run directly.
-This will create a /build directory directly under the root of the project, go there.
-In there, run the command 'node bot.js', and your bot will be running!
+
+Then run the command 'npm run start' to compile the typescript (.ts) files to javascript (.js) files, and the bot will start running immediately!
+Alternatively, you can run the command 'npm run build' to only compile the files and not start running yet.
+Both of these commands will put the compiled files in the /build directory under the project root.
 
 You can use the '!ping' command in your Discord server to check if the bot is running correctly, if it responds it's working correctly.
 Make sure the channel you're typing commands in is visible to the bot, you can double check in Discord this by making sure it shows up on the user list to the right, if not you might need to adjust some roles on your server!
