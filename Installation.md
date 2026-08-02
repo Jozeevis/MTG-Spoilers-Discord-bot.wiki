@@ -52,3 +52,32 @@ From now on, whenever Docker Desktop is started, it will automatically restart t
 ## Checking if the bot works correctly
 You can use the '!ping' command in your Discord server to check if the bot is running correctly, if it responds it's working correctly.
 Make sure the channel you're typing commands in is visible to the bot, you can double check in Discord this by making sure it shows up on the user list to the right, if not you might need to adjust some roles on your server!
+
+## Using slash commands (v2.5.0+)
+To be able to use slash commands with the bot, you have to register those commands before running the application. You will only need to do this once, and afterwards only if you update the bot and there are any new/changed commands. There are two ways to register them: globally or for a specific server. Registering them globally will mean they will be available for every server you add the bot to, but this can take up to an hour to update, so it can take a while for a server to pick up on any new/changed commands. If you register them for a specific server, they will be picked up much quicker, but they will only be available in that specific server.
+
+### Global registration
+To register the commands globally, you will have to expand the 'auth.json' you made above with your bot's application ID. Go back to the [[Discord developer dashboard|https://discord.com/developers/applications]] and check the 'General information' tab for an 'Application ID' and copy that ID. Expand your 'auth.json' file so it looks like the following:
+
+`{ "token": "[YOUR TOKEN HERE]", clientId: "[APPLICATION-ID]" }`
+
+Replace the [APPLICATION-ID] with the ID you copied from the discord developer dashboard, and [YOUR TOKEN HERE] should still contain the token you added there earlier. Save the file, and go to the root of your project in a commandline (same level where the 'bot.ts' file resides). Here you will have to run the following command:
+
+`npm run deploy-commands`
+
+This should tell you that it "Succesfully reloaded N application slash commands", where N is the number of commands registered. After that, you can run the bot again like before (by running either `npm run start` or restarting the Docker container), and your slash commands should be functional. **NOTE:** as mentioned above, it can take up to an hour for the slash commands to fully register using global registration, so you might have to wait a bit for them to show up in your server!
+
+### Server registration
+Similar to above, we will need to expand the 'auth.json', but aside from the application ID we will also need to add the ID of the server we want to register for. Go back to the [[Discord developer dashboard|https://discord.com/developers/applications]] and check the 'General information' tab for an 'Application ID' and copy that ID. Expand your 'auth.json' file so it looks like the following:
+
+`{ "token": "[YOUR TOKEN HERE]", clientId: "[APPLICATION-ID]", guildId: "[SERVER-ID]" }`
+
+Replace the [APPLICATION-ID] with the ID you copied from the discord developer dashboard, and [YOUR TOKEN HERE] should still contain the token you added there earlier. For the server ID, you will have to got to Discord, and enable 'Developer Mode' in your profile settings (you can find these all the at the bottom under the 'Developer' tab. Enable 'Developer Mode', and now when you right click the server you want to register for, you should see the option to 'Copy Server ID'. Use that, and now back in your auth.json file, replace [SERVER-ID] with that value.
+
+Save the auth.json file, and go to the root of your project in a commandline (same level where the 'bot.ts' file resides). Here you will have to run the following command:
+
+`npm run deploy-commands`
+
+This should tell you that it "Succesfully reloaded N slash commands for server with id [SERVER-ID]", where N is the number of commands registered, and [SERVER-ID] is the id you entered in auth.json. After that, you can run the bot again like before (by running either `npm run start` or restarting the Docker container), and your slash commands should be visible and functional in that server.
+
+**NOTE:** if you register commands BOTH globally and for a server, they will show up as duplicates. If you've added any commands for a specific server, but would like to switch to global registration, there's a commented line inside of `src/logic/utility/deploy-commands.ts` that can help you clear the commands for a specific server.
